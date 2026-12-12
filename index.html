@@ -147,6 +147,42 @@ footer{font-size:14px;color:#b9c7d6;background:var(--night);border-top:1px solid
 .ba ul{margin:10px 0 0;padding-left:18px}.ba li{margin-bottom:4px}
 .baarrow svg{width:56px;height:56px;display:block}
 @media(max-width:860px){.ba{grid-template-columns:minmax(0,1fr)}.baarrow{justify-self:center;transform:rotate(90deg)}}
+
+.scroll{flex-wrap:wrap;overflow:visible}
+.scroll a.on{color:var(--ink);box-shadow:inset 0 -3px 0 var(--red)}
+.scroll a.star{color:#fff;background:var(--red);border-radius:99px;padding:6px 14px;min-height:40px;margin:2px 4px;align-self:center}
+.scroll a.star:hover{color:#fff;filter:brightness(1.08)}
+.mhome{display:none!important}
+@media(max-width:760px){html{scroll-padding-top:96px}nav .home{display:none}.mhome{display:flex!important}
+.scroll{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:0;padding-block:2px}
+.scroll a{justify-content:center;text-align:center;padding:4px 2px;font-size:13px;line-height:1.1;min-height:40px}
+.scroll a.star{margin:3px 2px;padding:4px 6px;min-height:34px}}
+.herobg{position:relative;overflow:hidden;background:radial-gradient(55% 65% at 88% 18%,color-mix(in srgb,var(--violet) 24%,transparent),transparent 70%),radial-gradient(50% 60% at 6% 92%,color-mix(in srgb,var(--teal) 24%,transparent),transparent 70%),radial-gradient(35% 40% at 50% 0%,color-mix(in srgb,var(--yellow) 14%,transparent),transparent 70%),var(--bg)}
+.herobg::before{content:"";position:absolute;inset:0;background-image:radial-gradient(color-mix(in srgb,var(--soft) 30%,transparent) 1.2px,transparent 1.6px);background-size:22px 22px;-webkit-mask-image:linear-gradient(#000,transparent 80%);mask-image:linear-gradient(#000,transparent 80%);pointer-events:none}
+.herobg>.wrap{position:relative}
+.badge{display:inline-flex;align-items:center;gap:9px;font:600 14.5px Outfit,sans-serif;padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line);margin-bottom:16px;box-shadow:0 6px 18px light-dark(#2c6fd614,#0005)}
+.badge i{flex:none;width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
+.hi{display:block;font-size:.42em;font-weight:600;color:var(--soft);margin-bottom:8px}
+.grad{background:linear-gradient(90deg,var(--teal),var(--violet) 55%,var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats{list-style:none;padding:0;margin:clamp(22px,3vw,36px) 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stats li{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:18px;padding:16px 18px;box-shadow:0 10px 30px light-dark(#2c6fd614,#0006)}
+.stats b{display:block;font:700 clamp(32px,3.6vw,46px)/1 Outfit,sans-serif;color:var(--c)}
+.stats span{display:block;margin-top:8px;color:var(--soft);font-size:15px;line-height:1.35}
+.agentband{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;gap:18px;align-items:center;margin-top:16px;padding:18px 22px;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#1f2b3a,#3b2a72);box-shadow:0 16px 40px #6c4bd833;outline-offset:4px}
+.abk{display:inline-block;font:700 12.5px Outfit,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#1b2633;background:var(--yellow);padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.agentband strong{display:block;font:700 clamp(22px,2.4vw,29px)/1.15 Outfit,sans-serif}
+.abtxt>span:last-child{display:block;color:#cfd8e3;margin-top:6px}
+.abbots{display:flex;gap:0}
+.abbots svg{flex:1;min-width:0;height:auto;animation:bob 1.4s ease-in-out infinite alternate}
+.abbots svg:nth-child(2n){animation-delay:.35s}.abbots svg:nth-child(3n){animation-delay:.7s}
+@keyframes bob{to{transform:translateY(-5px)}}
+.abgo{border:0}
+.fab{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:6;display:flex;align-items:center;gap:6px;padding:4px 16px 4px 6px;min-height:50px;border-radius:99px;background:var(--red);color:#fff;font:600 15.5px Outfit,sans-serif;text-decoration:none;box-shadow:0 10px 26px #0005;transform:translateY(160%);transition:transform .35s}
+.fab.on{transform:none}
+.fab svg{width:44px;height:auto}
+@media(max-width:900px){.agentband{grid-template-columns:minmax(0,1fr)}.abgo{justify-self:start}}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats li{padding:14px}}
+@media(prefers-reduced-motion:reduce){.abbots svg{animation:none}.fab{transition:none}}
 section>.wrap>h2{margin-bottom:22px}
 @media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.hero,.ehead{grid-template-columns:minmax(0,1fr)}}
@@ -157,12 +193,12 @@ section>.wrap>h2{margin-bottom:22px}
 
 
 <nav class="band" aria-label="Sections"><div class="wrap"><a class="home" href="#top">Manohar Rangapuram</a><div class="scroll">
-<a href="#engine">Leakage Shield</a><a href="agents.html">Agents</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
+<a class="mhome" href="#top">Home</a><a href="#engine">Leakage Shield</a><a class="star" href="agents.html">AI Agents</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
 
-<header class="band" id="top"><div class="wrap hero">
+<header class="band herobg" id="top"><div class="wrap"><div class="hero">
 <div>
-<span class="kick">Who I am</span>
-<h1>Manohar Rangapuram</h1>
+<span class="badge"><i></i>Agentic AI · RAG · Knowledge graphs · Full stack</span>
+<h1><span class="hi">Hi, I'm</span><span class="grad">Manohar Rangapuram</span></h1>
 <p class="role">AI Engineer · agentic AI for contracts, invoices and the money between them</p>
 <p class="lede">I build AI agents that read enterprise contracts and invoices, find the exact terms behind every charge, and stop overbilling before it's paid. That work has saved a client $10M in vendor overbilling. I lead the design of that system end to end, from the agents and retrieval to the services, workers and screens around them.</p>
 <ul class="can">
@@ -171,9 +207,17 @@ section>.wrap>h2{margin-bottom:22px}
 <li style="--c:var(--red)">Turn messy business documents into structured, auditable decisions</li>
 <li style="--c:var(--blue)">Ship it all: APIs, interfaces, serverless workers and evaluation</li>
 </ul>
-<div class="cta"><a class="btn go" href="#engine">Walk through Leakage Shield</a><a class="btn" href="#contact">Contact me</a></div>
+<div class="cta"><a class="btn go" href="#engine">Walk through Leakage Shield</a><a class="btn" href="agents.html">Meet my AI agents</a><a class="btn" href="#contact">Contact me</a></div>
 </div>
 <svg class="wheel" id="wheel" viewBox="0 0 520 545" role="img" aria-labelledby="wt"><title id="wt">Where I'm strongest: four core strengths in the inner ring, and the full stack I build around them in the outer ring. Tap a segment to see it in use.</title></svg>
+</div>
+<ul class="stats">
+<li style="--c:var(--green)"><b>$10M</b><span>saved for a client by stopping vendor overbilling</span></li>
+<li style="--c:var(--violet)"><b>6</b><span>AI agents designed and built, with a person in the loop</span></li>
+<li style="--c:var(--blue)"><b>10+</b><span>client web apps delivered end to end</span></li>
+<li style="--c:var(--red)"><b>3.95</b><span>GPA, M.S. in Computer and Information Science</span></li>
+</ul>
+<a class="agentband" href="agents.html"><div class="abtxt"><span class="abk">Please don't miss this</span><strong>Meet the AI agents I've built</strong><span>Each one introduces itself out loud. Press play and listen to what it does.</span></div><div class="abbots" aria-hidden="true"><svg viewBox="0 0 230 200" aria-hidden="true"><ellipse cx="110" cy="190" rx="62" ry="7" fill="#000" opacity=".1"/><rect x="72" y="112" width="76" height="70" rx="20" fill="#0f8b8d"/><rect x="90" y="130" width="40" height="24" rx="7" fill="#ffffff40"/><circle cx="101" cy="142" r="4" fill="#f2a900"/><circle cx="119" cy="142" r="4" fill="#fff"/><rect x="58" y="66" width="10" height="24" rx="5" fill="#0f8b8d"/><rect x="152" y="66" width="10" height="24" rx="5" fill="#0f8b8d"/><rect x="64" y="44" width="92" height="70" rx="24" fill="#0f8b8d"/><rect x="77" y="58" width="66" height="40" rx="15" fill="#1f2b3a"/><circle cx="98" cy="77" r="6.5" fill="#7ff0e0"/><circle cx="122" cy="77" r="6.5" fill="#7ff0e0"/><path class="mouth" d="M101 89q9 6 18 0" fill="none" stroke="#7ff0e0" stroke-width="3" stroke-linecap="round"/><path d="M110 44V28" stroke="#0f8b8d" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="23" r="7" fill="#f2a900"/></svg><svg viewBox="0 0 230 200" aria-hidden="true"><ellipse cx="110" cy="190" rx="62" ry="7" fill="#000" opacity=".1"/><rect x="72" y="112" width="76" height="70" rx="20" fill="#2c6fd6"/><rect x="90" y="130" width="40" height="24" rx="7" fill="#ffffff40"/><circle cx="101" cy="142" r="4" fill="#f2a900"/><circle cx="119" cy="142" r="4" fill="#fff"/><rect x="58" y="66" width="10" height="24" rx="5" fill="#2c6fd6"/><rect x="152" y="66" width="10" height="24" rx="5" fill="#2c6fd6"/><rect x="64" y="44" width="92" height="70" rx="24" fill="#2c6fd6"/><rect x="77" y="58" width="66" height="40" rx="15" fill="#1f2b3a"/><circle cx="98" cy="77" r="6.5" fill="#7ff0e0"/><circle cx="122" cy="77" r="6.5" fill="#7ff0e0"/><path class="mouth" d="M101 89q9 6 18 0" fill="none" stroke="#7ff0e0" stroke-width="3" stroke-linecap="round"/><path d="M110 44V28" stroke="#2c6fd6" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="23" r="7" fill="#f2a900"/></svg><svg viewBox="0 0 230 200" aria-hidden="true"><ellipse cx="110" cy="190" rx="62" ry="7" fill="#000" opacity=".1"/><rect x="72" y="112" width="76" height="70" rx="20" fill="#6c4bd8"/><rect x="90" y="130" width="40" height="24" rx="7" fill="#ffffff40"/><circle cx="101" cy="142" r="4" fill="#f2a900"/><circle cx="119" cy="142" r="4" fill="#fff"/><rect x="58" y="66" width="10" height="24" rx="5" fill="#6c4bd8"/><rect x="152" y="66" width="10" height="24" rx="5" fill="#6c4bd8"/><rect x="64" y="44" width="92" height="70" rx="24" fill="#6c4bd8"/><rect x="77" y="58" width="66" height="40" rx="15" fill="#1f2b3a"/><circle cx="98" cy="77" r="6.5" fill="#7ff0e0"/><circle cx="122" cy="77" r="6.5" fill="#7ff0e0"/><path class="mouth" d="M101 89q9 6 18 0" fill="none" stroke="#7ff0e0" stroke-width="3" stroke-linecap="round"/><path d="M110 44V28" stroke="#6c4bd8" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="23" r="7" fill="#f2a900"/></svg><svg viewBox="0 0 230 200" aria-hidden="true"><ellipse cx="110" cy="190" rx="62" ry="7" fill="#000" opacity=".1"/><rect x="72" y="112" width="76" height="70" rx="20" fill="#e2463a"/><rect x="90" y="130" width="40" height="24" rx="7" fill="#ffffff40"/><circle cx="101" cy="142" r="4" fill="#f2a900"/><circle cx="119" cy="142" r="4" fill="#fff"/><rect x="58" y="66" width="10" height="24" rx="5" fill="#e2463a"/><rect x="152" y="66" width="10" height="24" rx="5" fill="#e2463a"/><rect x="64" y="44" width="92" height="70" rx="24" fill="#e2463a"/><rect x="77" y="58" width="66" height="40" rx="15" fill="#1f2b3a"/><circle cx="98" cy="77" r="6.5" fill="#7ff0e0"/><circle cx="122" cy="77" r="6.5" fill="#7ff0e0"/><path class="mouth" d="M101 89q9 6 18 0" fill="none" stroke="#7ff0e0" stroke-width="3" stroke-linecap="round"/><path d="M110 44V28" stroke="#e2463a" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="23" r="7" fill="#f2a900"/></svg><svg viewBox="0 0 230 200" aria-hidden="true"><ellipse cx="110" cy="190" rx="62" ry="7" fill="#000" opacity=".1"/><rect x="72" y="112" width="76" height="70" rx="20" fill="#33475e"/><rect x="90" y="130" width="40" height="24" rx="7" fill="#ffffff40"/><circle cx="101" cy="142" r="4" fill="#f2a900"/><circle cx="119" cy="142" r="4" fill="#fff"/><rect x="58" y="66" width="10" height="24" rx="5" fill="#33475e"/><rect x="152" y="66" width="10" height="24" rx="5" fill="#33475e"/><rect x="64" y="44" width="92" height="70" rx="24" fill="#33475e"/><rect x="77" y="58" width="66" height="40" rx="15" fill="#1f2b3a"/><circle cx="98" cy="77" r="6.5" fill="#7ff0e0"/><circle cx="122" cy="77" r="6.5" fill="#7ff0e0"/><path class="mouth" d="M101 89q9 6 18 0" fill="none" stroke="#7ff0e0" stroke-width="3" stroke-linecap="round"/><path d="M110 44V28" stroke="#33475e" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="23" r="7" fill="#f2a900"/><path d="M60 72a50 50 0 0 1 100 0" fill="none" stroke="#1f2b3a" stroke-width="6"/><rect x="52" y="64" width="14" height="24" rx="6" fill="#1f2b3a"/><rect x="154" y="64" width="14" height="24" rx="6" fill="#1f2b3a"/><path d="M60 86q4 22 26 22" fill="none" stroke="#1f2b3a" stroke-width="4"/><circle cx="88" cy="108" r="5" fill="#1f2b3a"/></svg><svg viewBox="0 0 230 200" aria-hidden="true"><ellipse cx="110" cy="190" rx="62" ry="7" fill="#000" opacity=".1"/><rect x="72" y="112" width="76" height="70" rx="20" fill="#2f8a3d"/><rect x="90" y="130" width="40" height="24" rx="7" fill="#ffffff40"/><circle cx="101" cy="142" r="4" fill="#f2a900"/><circle cx="119" cy="142" r="4" fill="#fff"/><rect x="58" y="66" width="10" height="24" rx="5" fill="#2f8a3d"/><rect x="152" y="66" width="10" height="24" rx="5" fill="#2f8a3d"/><rect x="64" y="44" width="92" height="70" rx="24" fill="#2f8a3d"/><rect x="77" y="58" width="66" height="40" rx="15" fill="#1f2b3a"/><circle cx="98" cy="77" r="6.5" fill="#7ff0e0"/><circle cx="122" cy="77" r="6.5" fill="#7ff0e0"/><path class="mouth" d="M101 89q9 6 18 0" fill="none" stroke="#7ff0e0" stroke-width="3" stroke-linecap="round"/><path d="M62 50a48 34 0 0 1 96 0z" fill="#f2a900"/><rect x="54" y="46" width="112" height="9" rx="4" fill="#d99500"/><rect x="104" y="20" width="12" height="16" rx="3" fill="#d99500"/></svg><svg viewBox="0 0 230 200" aria-hidden="true"><ellipse cx="110" cy="190" rx="62" ry="7" fill="#000" opacity=".1"/><rect x="70" y="104" width="80" height="80" rx="28" fill="#6c4bd8"/><circle cx="110" cy="74" r="32" fill="#c68642"/><path d="M78 72a32 32 0 0 1 64 0c-8-12-24-17-37-12c-8 3-15 7-14 12z" fill="#2a1a10"/><circle cx="99" cy="76" r="3.2" fill="#1b2633"/><circle cx="121" cy="76" r="3.2" fill="#1b2633"/><path class="mouth" d="M100 89q10 9 20 0" fill="none" stroke="#1b2633" stroke-width="3" stroke-linecap="round"/><path d="M146 124L168 112" stroke="#6c4bd8" stroke-width="11" stroke-linecap="round"/><path d="M74 124L54 140" stroke="#6c4bd8" stroke-width="11" stroke-linecap="round"/><rect x="160" y="80" width="54" height="40" rx="6" fill="#fff" stroke="#9fb0c2" stroke-width="2"/><rect x="166" y="88" width="30" height="4" fill="#c3ccd6"/><rect x="166" y="96" width="22" height="4" fill="#c3ccd6"/><rect x="166" y="104" width="40" height="11" rx="5.5" fill="#2f8a3d"/><text x="186" y="112.5" text-anchor="middle" font-size="8" fill="#fff">APPROVE</text><circle cx="42" cy="150" r="14" fill="#f2a900"/><text x="42" y="155" text-anchor="middle" font-size="14" fill="#7a5500">$</text></svg></div><span class="btn go abgo">Meet my agents</span></a>
 </div></header>
 
 <section class="band alt" id="engine"><div class="wrap">
@@ -339,6 +383,7 @@ section>.wrap>h2{margin-bottom:22px}
 <div><span>Based in</span>New Bedford, MA</div>
 </div>
 </div></section>
+<a class="fab" href="agents.html" aria-label="Meet my AI agents"><svg viewBox="0 0 230 200" aria-hidden="true" class="fabbot"><ellipse cx="110" cy="190" rx="62" ry="7" fill="#000" opacity=".1"/><rect x="72" y="112" width="76" height="70" rx="20" fill="#0f8b8d"/><rect x="90" y="130" width="40" height="24" rx="7" fill="#ffffff40"/><circle cx="101" cy="142" r="4" fill="#f2a900"/><circle cx="119" cy="142" r="4" fill="#fff"/><rect x="58" y="66" width="10" height="24" rx="5" fill="#0f8b8d"/><rect x="152" y="66" width="10" height="24" rx="5" fill="#0f8b8d"/><rect x="64" y="44" width="92" height="70" rx="24" fill="#0f8b8d"/><rect x="77" y="58" width="66" height="40" rx="15" fill="#1f2b3a"/><circle cx="98" cy="77" r="6.5" fill="#7ff0e0"/><circle cx="122" cy="77" r="6.5" fill="#7ff0e0"/><path class="mouth" d="M101 89q9 6 18 0" fill="none" stroke="#7ff0e0" stroke-width="3" stroke-linecap="round"/><path d="M110 44V28" stroke="#0f8b8d" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="23" r="7" fill="#f2a900"/></svg><span>Meet my AI agents</span></a>
 <footer class="band"><div class="wrap">Manohar Rangapuram · AI Engineer · Leakage Shield pictures illustrate real work; sample values are not client data.</div></footer>
 
 <script>
@@ -423,6 +468,13 @@ const jobs=[
 ];
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job${j.now?' now':''}"><div><div class="when">${j.w}</div><div class="where">${j.l}</div></div><div><h3>${j.r}</h3><div class="where">${j.c}</div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
 }
+</script>
+<script>
+(()=>{const links=[...document.querySelectorAll('.scroll a[href^="#"]')];const map={};links.forEach(a=>{map[a.getAttribute('href').slice(1)]=map[a.getAttribute('href').slice(1)]||a});
+const secs=['top','engine','skills','projects','experience','education','contact'].map(id=>document.getElementById(id)).filter(Boolean);
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>{a.classList.remove('on');a.removeAttribute('aria-current')});const a=map[e.target.id];if(a&&e.target.id!=='top'){a.classList.add('on');a.setAttribute('aria-current','true')}}})},{rootMargin:'-40% 0px -55% 0px'});secs.forEach(x=>io.observe(x));
+const fab=document.querySelector('.fab'),band=document.querySelector('.agentband');if(fab&&band){const f=new IntersectionObserver(es=>{fab.classList.toggle('on',!es[0].isIntersecting&&es[0].boundingClientRect.top<0)});f.observe(band)}}
+else{const fab=document.querySelector('.fab');if(fab)fab.classList.add('on')}})();
 </script>
 </body>
 </html>
