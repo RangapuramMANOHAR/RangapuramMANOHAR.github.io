@@ -152,7 +152,7 @@ section>.wrap>h2{margin-bottom:22px}
 <span class="kick">Who I am</span>
 <h1>Manohar Rangapuram</h1>
 <p class="role">AI Engineer · agentic AI for contracts, invoices and the money between them</p>
-<p class="lede">I build AI agents that read enterprise contracts and invoices, find the exact terms behind every charge, and stop overbilling before it's paid. I lead the design of that system end to end, from the agents and retrieval to the services, workers and screens around them.</p>
+<p class="lede">I build AI agents that read enterprise contracts and invoices, find the exact terms behind every charge, and stop overbilling before it's paid. That work has saved a client $10M in vendor overbilling. I lead the design of that system end to end, from the agents and retrieval to the services, workers and screens around them.</p>
 <ul class="can">
 <li style="--c:var(--teal)">Design multi-agent systems that decide when they can and escalate when they can't</li>
 <li style="--c:var(--violet)">Build retrieval that finds the one rule that applies, with SQL filters and vector search</li>
@@ -166,10 +166,10 @@ section>.wrap>h2{margin-bottom:22px}
 
 <section class="band alt" id="engine"><div class="wrap">
 <div class="ehead">
-<div><span class="kick">Featured work · Senior AI Engineer at Digitech Services Inc, for Borouge</span>
+<div><span class="kick">Featured work · Senior AI Engineer at Digitech Services Inc</span>
 <h2>The Compliance Engine: AI that stops overbilling before it's paid</h2>
 <p>Large companies pay thousands of vendor invoices against contracts full of negotiated rates, conditions and clauses. When an invoice charges more than the contract allows, the money usually leaves before anyone notices. I architect and lead the platform that puts AI agents between the invoice and the payment. Step inside.</p></div>
-<div class="money"><p class="lab">Where the money is saved</p><strong>Before payment</strong><p class="sub">Pricing discrepancies are caught and held before an invoice is paid, not chased back afterwards.</p><div class="row"><strong>Every line</strong><span>of every invoice is checked against the contract rate that governs it</span></div></div>
+<div class="money"><p class="lab">Saved for the client</p><strong>$10M</strong><p class="sub">in vendor overbilling, caught and held before payment instead of chased back afterwards.</p><div class="row"><strong>Every line</strong><span>of every invoice is checked against the contract rate that governs it</span></div></div>
 </div>
 
 <div class="plantbox"><div class="plantscroll" id="ps">
@@ -346,7 +346,7 @@ const ST=[
 {id:'supervisor',n:'Supervisor booth',c:'var(--teal)',x:800,y:100,b:'Rate decisions carry real money, so uncertainty goes to a person.',p:'A ReAct supervisor agent resolves conflicts between the document extractor and the interpretation agent, settles confident cases on its own and escalates uncertain rate decisions to a human reviewer.',g:['ReAct','Supervisor and handoff','Human-in-the-loop']},
 {id:'knowledge',n:'Knowledge graph',c:'var(--green)',x:460,y:50,kg:1,b:'Domain knowledge has to be governed, not guessed.',p:'A knowledge and ontology graph that every agent can traverse as a tool, grown by a Knowledge Builder agent whose proposals reviewers approve in a governance UI. Agent trace logging keeps every decision auditable.',g:['Knowledge graphs','Ontologies','Governance UI','Trace logging']},
 {id:'lab',n:'Test lab',c:'var(--yellow)',x:985,y:200,b:'Finance teams need accuracy they can measure.',p:'Golden datasets, precision and recall, field-level scoring, agent trace logging, inference monitoring and failure analysis keep the agents honest.',g:['Golden datasets','Precision and recall','Field-level scoring','Failure analysis']},
-{id:'gate',n:'Payment gate',c:'var(--red)',x:1110,y:165,b:'The point of it all: wrong charges stop here, before money leaves.',p:'Validation against the contract-rate records catches pricing discrepancies before payment, preventing vendor payment leakage. The platform runs on Azure serverless, event-driven workers with FastAPI services and a React and TypeScript front end.',g:['Azure Functions and queues','FastAPI','React','TypeScript']}
+{id:'gate',n:'Payment gate',c:'var(--red)',x:1110,y:165,b:'The point of it all: wrong charges stop here, before money leaves.',p:'Validation against the contract-rate records catches pricing discrepancies before payment. It has saved the client $10M in vendor overbilling. The platform runs on Azure serverless, event-driven workers with FastAPI services and a React and TypeScript front end.',g:['Azure Functions and queues','FastAPI','React','TypeScript']}
 ];
 document.getElementById('stations').innerHTML=ST.map((s,i)=>`<article class="st" id="st-${s.id}" style="--c:${s.c}"><div class="n"><i style="${s.c.includes('yellow')?'color:#1b2633':''}">${i+1}</i><h3>${s.n}</h3></div><p class="biz"><b>The business problem:</b> ${s.b}</p><p>${s.p}</p><ul class="chips">${s.g.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 const pins=document.getElementById('pins');
@@ -397,7 +397,7 @@ const sk=[
 document.getElementById('sk').innerHTML=sk.map(([h,c,p])=>`<div class="sk" style="--c:${c}"><h3>${h}</h3><p>${p}</p></div>`).join('');
 
 const jobs=[
-{r:'Senior AI Engineer',c:'Digitech Services Inc · client: Borouge International Americas (formerly NOVA Chemicals)',w:'Dec 2025 to present',l:'Remote',now:1,b:['Architect and lead developer of the Compliance Engine, the agentic invoice and contract compliance platform shown above: extraction, LLM agents, retrieval, supervisor and knowledge graph, through to the reviewer interface.']},
+{r:'Senior AI Engineer',c:'Digitech Services Inc',w:'Dec 2025 to present',l:'Remote',now:1,b:['Architect and lead developer of the Compliance Engine, the agentic invoice and contract compliance platform shown above: extraction, LLM agents, retrieval, supervisor and knowledge graph, through to the reviewer interface.']},
 {r:'Software Engineer, Backend and AI',c:'HCLTech · client: Dell EMC',w:'Oct 2022 to Jun 2024',l:'Bengaluru, India',b:['Built and maintained enterprise backend services and REST APIs in Spring Boot, with OAuth/OIDC authentication and strict input validation, across 8+ production feature releases.','Led incident triage with logs, stack traces and observability tooling, the debugging discipline I now bring to AI pipeline reliability.']},
 {r:'Full Stack Developer and Founder',c:'EventWeb Solutions',w:'Dec 2021 to Aug 2023',l:'Hyderabad, India (remote)',b:['Built and delivered full-stack web applications for 10+ clients with Python, React and TypeScript, owning backend, frontend and deployment from requirements to production.']}
 ];
