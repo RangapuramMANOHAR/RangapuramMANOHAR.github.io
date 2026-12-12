@@ -143,7 +143,6 @@ section>.wrap>h2{margin-bottom:22px}
 </head>
 <body>
 
-<div class="draft band"><p>Draft for your review. Figures with a <span class="tc">dashed underline</span>, including the savings, still need your check before you share this page.</p></div>
 
 <nav class="band" aria-label="Sections"><div class="wrap"><a class="home" href="#top">Manohar Rangapuram</a><div class="scroll">
 <a href="#engine">The Compliance Engine</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
@@ -170,7 +169,7 @@ section>.wrap>h2{margin-bottom:22px}
 <div><span class="kick">Featured work · Senior AI Engineer at Digitech Services Inc, for Borouge</span>
 <h2>The Compliance Engine: AI that stops overbilling before it's paid</h2>
 <p>Large companies pay thousands of vendor invoices against contracts full of negotiated rates, conditions and clauses. When an invoice charges more than the contract allows, the money usually leaves before anyone notices. I architect and lead the platform that puts AI agents between the invoice and the payment. Step inside.</p></div>
-<div class="money"><p class="lab">Vendor payment leakage prevented</p><strong class="tc">Up to $10M</strong><p class="sub">a year, by catching pricing discrepancies before payment</p><div class="row"><strong class="tc">1M+</strong><span>contract-rate records every invoice line is checked against</span></div></div>
+<div class="money"><p class="lab">Where the money is saved</p><strong>Before payment</strong><p class="sub">Pricing discrepancies are caught and held before an invoice is paid, not chased back afterwards.</p><div class="row"><strong>Every line</strong><span>of every invoice is checked against the contract rate that governs it</span></div></div>
 </div>
 
 <div class="plantbox"><div class="plantscroll" id="ps">
@@ -287,7 +286,7 @@ section>.wrap>h2{margin-bottom:22px}
 <h2>Projects</h2>
 <div class="projects">
 <article class="pj big"><span class="k">Featured · at Digitech Services Inc</span><h3>The Compliance Engine</h3><p>Agentic invoice and contract compliance platform: extraction, interpretation agents, hybrid retrieval, a supervisor agent and a governed knowledge graph, on Azure serverless with FastAPI and React.</p><p><a href="#engine">Walk through it above</a></p></article>
-<article class="pj"><span class="k">Personal project</span><h3><span class="tc">RAG chatbot with evaluation and admin controls</span></h3><p>A RAG pipeline with metadata filtering and SQL-backed retrieval that raised retrieval precision by <span class="tc">35%</span> through eval-driven iteration. Exact Match, ROUGE-L and BLEU hooks, failure logging and an admin audit history cut repeat failures by <span class="tc">25%</span>.</p><ul class="chips" style="--c:var(--yellow)"><li>Python</li><li>Flask</li><li>MySQL</li><li>OpenAI</li><li>RAG</li></ul></article>
+<article class="pj"><span class="k">Personal project</span><h3>RAG chatbot</h3><p>A RAG pipeline with metadata filtering and SQL-backed retrieval that improved retrieval precision through eval-driven iteration. Exact Match, ROUGE-L and BLEU hooks, failure logging and an admin audit history reduced repeat failures.</p><ul class="chips" style="--c:var(--yellow)"><li>Python</li><li>Flask</li><li>MySQL</li><li>OpenAI</li><li>RAG</li></ul></article>
 <article class="pj"><span class="k">UMass Dartmouth</span><h3>Master's Project</h3><p>Designed and evaluated software systems as the capstone of my M.S. in Computer and Information Science.</p></article>
 <article class="pj"><span class="k">EventWeb Solutions</span><h3>Web apps for 10+ clients</h3><p>Full-stack applications in Python, React and TypeScript, owned from requirements through deployment to production.</p></article>
 </div>
@@ -305,8 +304,8 @@ section>.wrap>h2{margin-bottom:22px}
 <div class="edu">
 <div><h3>University of Massachusetts Dartmouth</h3><p>M.S., Computer and Information Science · GPA 3.95/4.0 · Dec 2025</p><p class="where">Advanced Machine Learning, Advanced Data Mining, and a Master's Project in software systems design and evaluation</p></div>
 <div><h3>Sri Indu College of Engineering and Technology</h3><p>B.Tech., Computer and Information Science Engineering · May 2022</p></div>
-<div><h3>Graduate Teaching Assistant</h3><p>Process and Project Management, UMass Dartmouth · Sep 2025 to present</p><p class="where">Mentor <span class="tc">30+</span> graduate students on the software lifecycle, testing discipline and risk-driven delivery.</p></div>
-<div><h3>Client workshops</h3><p>Led 10+ workshops turning business and compliance requirements into engineering milestones, cutting rework by <span class="tc">25%</span>.</p></div>
+<div><h3>Graduate Teaching Assistant</h3><p>Process and Project Management, UMass Dartmouth · Sep 2025 to present</p><p class="where">Mentor graduate students on the software lifecycle, testing discipline and risk-driven delivery.</p></div>
+<div><h3>Client workshops</h3><p>Led 10+ workshops turning business and compliance requirements into engineering milestones, reducing rework.</p></div>
 </div>
 </div></section>
 
@@ -347,7 +346,7 @@ const ST=[
 {id:'supervisor',n:'Supervisor booth',c:'var(--teal)',x:800,y:100,b:'Rate decisions carry real money, so uncertainty goes to a person.',p:'A ReAct supervisor agent resolves conflicts between the document extractor and the interpretation agent, settles confident cases on its own and escalates uncertain rate decisions to a human reviewer.',g:['ReAct','Supervisor and handoff','Human-in-the-loop']},
 {id:'knowledge',n:'Knowledge graph',c:'var(--green)',x:460,y:50,kg:1,b:'Domain knowledge has to be governed, not guessed.',p:'A knowledge and ontology graph that every agent can traverse as a tool, grown by a Knowledge Builder agent whose proposals reviewers approve in a governance UI. Agent trace logging keeps every decision auditable.',g:['Knowledge graphs','Ontologies','Governance UI','Trace logging']},
 {id:'lab',n:'Test lab',c:'var(--yellow)',x:985,y:200,b:'Finance teams need accuracy they can measure.',p:'Golden datasets, precision and recall, field-level scoring, agent trace logging, inference monitoring and failure analysis keep the agents honest.',g:['Golden datasets','Precision and recall','Field-level scoring','Failure analysis']},
-{id:'gate',n:'Payment gate',c:'var(--red)',x:1110,y:165,b:'The point of it all: wrong charges stop here, before money leaves.',p:'Validation against <span class="tc">1M+</span> contract-rate records catches pricing discrepancies before payment, preventing <span class="tc">up to $10M</span> a year in vendor payment leakage. The platform runs on Azure serverless, event-driven workers with FastAPI services and a React and TypeScript front end.',g:['Azure Functions and queues','FastAPI','React','TypeScript']}
+{id:'gate',n:'Payment gate',c:'var(--red)',x:1110,y:165,b:'The point of it all: wrong charges stop here, before money leaves.',p:'Validation against the contract-rate records catches pricing discrepancies before payment, preventing vendor payment leakage. The platform runs on Azure serverless, event-driven workers with FastAPI services and a React and TypeScript front end.',g:['Azure Functions and queues','FastAPI','React','TypeScript']}
 ];
 document.getElementById('stations').innerHTML=ST.map((s,i)=>`<article class="st" id="st-${s.id}" style="--c:${s.c}"><div class="n"><i style="${s.c.includes('yellow')?'color:#1b2633':''}">${i+1}</i><h3>${s.n}</h3></div><p class="biz"><b>The business problem:</b> ${s.b}</p><p>${s.p}</p><ul class="chips">${s.g.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
 const pins=document.getElementById('pins');
