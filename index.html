@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manohar Rangapuram portfolio</title>
+<meta name="claude:search" content="An interactive portfolio for an AI engineer, themed as a walk through a contract and invoice compliance engine. A capability wheel shows core strengths and the full stack around them, an illustrated plant shows each station of an agentic AI pipeline that catches overbilling before payment, and a ride steps one invoice line through the agents. Also covers skills, projects, experience, education and contact. Bright, playful and responsive. Also called a developer portfolio, personal website or online resume.">
+<meta name="description" content="Manohar Rangapuram, AI Engineer: agentic AI that reads contracts and invoices and stops overbilling before payment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f8fb,#0e1520);--alt:light-dark(#eaf2f8,#121c2a);--ink:light-dark(#1b2633,#eef3f8);--soft:light-dark(#4b5968,#b4c1cf);
+--card:light-dark(#ffffff,#18232f);--line:light-dark(#d6e3ee,#2a3a4e);
+--wall1:light-dark(#d9eefc,#101e33);--wall2:light-dark(#eef7fd,#1a2c45);--floor:light-dark(#cfd9e3,#243245);--floor2:light-dark(#bcc8d4,#1c293a);
+--paper:#ffffff;--metal:light-dark(#8e9bab,#6c7a8c);--win:light-dark(#a9e2f7,#ffd36b);
+--teal:#0f8b8d;--violet:#6c4bd8;--green:#2f8a3d;--red:#e2463a;--yellow:#f2a900;--blue:#2c6fd6;--pink:#c92a63;--slate:#5b6b7c;--night:#1f2b3a;--tc:#e2463a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,"Nunito Sans",system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,5.6vw,62px);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.band{padding-block:clamp(30px,5vw,72px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--alt)}
+.tc{text-decoration:underline dashed var(--tc) 2px;text-underline-offset:4px}
+.draft{background:var(--night);color:#fff;font-size:14.5px;padding-block:10px}
+.draft p{margin:0 auto;max-width:1240px}
+.draft .tc{text-decoration-color:#ff9b8f}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:0}
+nav .wrap{display:flex;align-items:center;gap:10px}
+nav .home{flex:none;font:600 17px Outfit,sans-serif;text-decoration:none;padding:12px 6px;min-height:44px;display:flex;align-items:center}
+.scroll{display:flex;overflow-x:auto;gap:2px;flex:1;justify-content:flex-end;scrollbar-width:none}
+.scroll a{flex:none;text-decoration:none;padding:12px 10px;min-height:44px;font-weight:600;font-size:15px;color:var(--soft);display:flex;align-items:center}
+.scroll a:hover{color:var(--ink)}
+.kick{display:block;font:600 15px "Nunito Sans",sans-serif;color:var(--soft);margin-bottom:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:99px;font:600 16px "Nunito Sans",sans-serif;text-decoration:none;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.role{font:500 clamp(20px,2.3vw,27px) Outfit,sans-serif;color:var(--teal);margin:10px 0 14px}
+.lede{font-size:18px;margin:0 0 16px;max-width:36em}
+.can{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px}
+.can li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.can li::before{content:"";width:22px;height:22px;margin-top:2px;border-radius:7px;background:var(--c);box-shadow:inset 0 -4px 0 #0002}
+.wheel{width:100%;max-width:560px;height:auto;display:block;margin:0 auto}
+.wheel text{font-family:Outfit,sans-serif;font-weight:600;pointer-events:none}
+.wheel a path{transition:transform .2s;transform-origin:260px 270px}
+.wheel a:hover path{transform:scale(1.03)}
+.wheel a:focus-visible{outline:none}
+.wheel a:focus-visible path{stroke:var(--ink);stroke-width:4}
+.wcap{fill:var(--soft);font-size:15px}
+.ehead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:end;margin-bottom:22px}
+.ehead p{margin:12px 0 0;font-size:18px;max-width:38em}
+.money{background:var(--night);color:#fff;border-radius:20px;padding:20px 22px}
+.money .lab{margin:0 0 4px;color:#d6e0ea;font-weight:600}
+.money strong{display:block;font:700 clamp(44px,6vw,66px)/1 Outfit,sans-serif;color:var(--yellow)}
+.money .tc{text-decoration-color:#ff9b8f}
+.money .sub{margin:8px 0 12px;color:#b9c7d6}
+.money .row{display:flex;gap:12px;align-items:baseline;border-top:1px solid #34465b;padding-top:12px}
+.money .row strong{font-size:32px;flex:none}
+.money .row span{color:#d6e0ea}
+.plantbox{border-radius:22px;overflow:hidden;background:var(--wall2);box-shadow:0 18px 50px light-dark(#2c6fd622,#0009)}
+.plantscroll{overflow-x:auto;scrollbar-width:thin}
+.plant{display:block;width:100%;min-width:700px;height:auto}
+.plant text{font-family:Outfit,sans-serif;font-weight:600}
+.plant .lbl{font-size:19px;fill:#1b2633;paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.plant a:focus-visible circle{stroke:var(--ink);stroke-width:5}
+.hint{font-size:14px;color:var(--soft);margin:10px 4px 0;display:none}
+@media(max-width:760px){.hint{display:block}}
+.flow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--yellow);color:#1b2633;font:700 16px Outfit,sans-serif;margin-bottom:10px}
+.flow b{display:block;font:600 18px/1.25 Outfit,sans-serif;margin-bottom:4px}
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px;margin-top:26px}
+.st{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.st .n{display:flex;align-items:center;gap:10px}
+.st .n i{flex:none;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font:700 15px Outfit,sans-serif;font-style:normal;display:grid;place-items:center}
+.st p{margin:0}
+.st .biz{font-size:15px;color:var(--soft)}
+.st .biz b{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:auto 0 0;padding:0}
+.chips li{font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 13%,var(--card));border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}
+.ride{background:var(--card);border-radius:20px;border:1px solid var(--line);padding:clamp(16px,2.5vw,26px);margin-top:26px}
+.ride .sub{color:var(--soft);font-size:14px;margin:4px 0 14px}
+.rail{position:relative;margin:8px 16px 18px;height:86px}
+.rail .track{position:absolute;left:0;right:0;top:56px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--soft) 0 4px,transparent 4px 14px),var(--line)}
+.rail .car{position:absolute;top:6px;width:64px;height:42px;margin-left:-32px;border-radius:8px;background:var(--paper);border:2px solid var(--red);color:var(--red);font:700 12px Outfit,sans-serif;display:grid;place-items:center;box-shadow:0 6px 0 #0001;transition:left .9s cubic-bezier(.5,0,.3,1)}
+@media(prefers-reduced-motion:reduce){.rail .car{transition:none}}
+.stops{display:flex;justify-content:space-between;list-style:none;margin:0;padding:0;position:absolute;left:0;right:0;top:44px}
+.stops button{width:32px;height:32px;border-radius:50%;border:3px solid var(--red);background:var(--card);color:var(--ink);font:700 13px Outfit,sans-serif;cursor:pointer;position:relative;margin:0 -16px}
+.stops button::before{content:"";position:absolute;inset:-7px}
+.stops button[aria-current=step]{background:var(--red);color:#fff}
+.names{display:flex;justify-content:space-between;margin:0 -4px 14px;font:600 14px Outfit,sans-serif;color:var(--soft)}
+.names span{width:20%;text-align:center}
+.names span.on{color:var(--red)}
+.stopcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--bg);border-radius:14px;padding:16px 18px}
+.stopcard h4{font-size:22px;margin:0 0 2px}
+.stopcard .tool{color:var(--red);font-weight:700;font-size:14.5px;margin:0 0 8px}
+.stopcard p{margin:0}
+.ticker{font:14px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--night);color:#d7f5ef;border-radius:10px;padding:12px 14px;overflow-wrap:anywhere;align-self:start}
+.ticker span{display:block;color:#9fb4c8;font-size:12.5px;margin-bottom:4px;font-family:"Nunito Sans",sans-serif}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.sk{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:16px 18px}
+.sk h3{font-size:17px;margin-bottom:8px}
+.sk p{margin:0;font-size:15.5px}
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pj p{margin:0}
+.pj .k{font-size:14px;color:var(--soft);font-weight:600}
+.pj.big{border:2px solid var(--red)}
+.tl{display:grid;gap:14px}
+.job{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:6px 26px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.job.now{border:2px solid var(--teal)}
+.when{font-weight:700;color:var(--teal)}
+.where{color:var(--soft);font-size:15px}
+.job ul{margin:8px 0 0;padding-left:18px}
+.job li{margin-bottom:5px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.edu div{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--pink);border-radius:14px;padding:16px 18px}
+.edu p{margin:6px 0 0}
+.exit{background:var(--night);color:#fff}
+.exit .kick{color:#b9c7d6}
+.exit a{color:#fff;font-weight:700}
+.exit .close{font-size:20px;max-width:34em;margin:14px 0 22px}
+.links{display:flex;flex-wrap:wrap;gap:16px 44px;font-size:19px}
+.links span{display:block;font-size:14px;color:#b9c7d6;font-weight:400}
+footer{font-size:14px;color:#b9c7d6;background:var(--night);border-top:1px solid #34465b}
+section>.wrap>h2{margin-bottom:22px}
+@media(max-width:960px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.hero,.ehead{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.flow,.job,.stopcard{grid-template-columns:minmax(0,1fr)}.names{font-size:12px}nav .home{display:none}.scroll{justify-content:flex-start}}
+</style>
+</head>
+<body>
+
+<div class="draft band"><p>Draft for your review. Figures with a <span class="tc">dashed underline</span>, including the savings, still need your check before you share this page.</p></div>
+
+<nav class="band" aria-label="Sections"><div class="wrap"><a class="home" href="#top">Manohar Rangapuram</a><div class="scroll">
+<a href="#engine">The Compliance Engine</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<div>
+<span class="kick">Who I am</span>
+<h1>Manohar Rangapuram</h1>
+<p class="role">AI Engineer · agentic AI for contracts, invoices and the money between them</p>
+<p class="lede">I build AI agents that read enterprise contracts and invoices, find the exact terms behind every charge, and stop overbilling before it's paid. I lead the design of that system end to end, from the agents and retrieval to the services, workers and screens around them.</p>
+<ul class="can">
+<li style="--c:var(--teal)">Design multi-agent systems that decide when they can and escalate when they can't</li>
+<li style="--c:var(--violet)">Build retrieval that finds the one rule that applies, with SQL filters and vector search</li>
+<li style="--c:var(--red)">Turn messy business documents into structured, auditable decisions</li>
+<li style="--c:var(--blue)">Ship it all: APIs, interfaces, serverless workers and evaluation</li>
+</ul>
+<div class="cta"><a class="btn go" href="#engine">Walk through the Compliance Engine</a><a class="btn" href="#contact">Contact me</a></div>
+</div>
+<svg class="wheel" id="wheel" viewBox="0 0 520 545" role="img" aria-labelledby="wt"><title id="wt">Where I'm strongest: four core strengths in the inner ring, and the full stack I build around them in the outer ring. Tap a segment to see it in use.</title></svg>
+</div></header>
+
+<section class="band alt" id="engine"><div class="wrap">
+<div class="ehead">
+<div><span class="kick">Featured work · Senior AI Engineer at Digitech Services Inc, for Borouge</span>
+<h2>The Compliance Engine: AI that stops overbilling before it's paid</h2>
+<p>Large companies pay thousands of vendor invoices against contracts full of negotiated rates, conditions and clauses. When an invoice charges more than the contract allows, the money usually leaves before anyone notices. I architect and lead the platform that puts AI agents between the invoice and the payment. Step inside.</p></div>
+<div class="money"><p class="lab">Vendor payment leakage prevented</p><strong class="tc">Up to $10M</strong><p class="sub">a year, by catching pricing discrepancies before payment</p><div class="row"><strong class="tc">1M+</strong><span>contract-rate records every invoice line is checked against</span></div></div>
+</div>
+
+<div class="plantbox"><div class="plantscroll" id="ps">
+<svg class="plant" viewBox="0 0 1200 600" role="img" aria-labelledby="pt">
+<title id="pt">Illustrated floor of the Compliance Engine. Contracts and invoices enter on the left, pass through extraction, the contract library, the matching line, the supervisor booth and the test lab, and reach the payment gate, where correct invoices are paid and overbilled lines are held. A knowledge graph hangs above and connects the stations.</title>
+<defs>
+<linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--wall1)"/><stop offset="1" stop-color="var(--wall2)"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3ff" stop-opacity=".8"/><stop offset="1" stop-color="#7fe3ff" stop-opacity="0"/></linearGradient>
+<g id="doc"><rect x="-17" y="-22" width="34" height="44" rx="3" fill="var(--paper)" stroke="#0003"/><path d="M-10 -12h20M-10 -5h20M-10 2h14M-10 9h20" stroke="#b9c3cf" stroke-width="3"/></g>
+<g id="docr"><rect x="-17" y="-22" width="34" height="44" rx="3" fill="var(--paper)" stroke="var(--red)" stroke-width="2"/><rect x="-17" y="-22" width="34" height="9" rx="3" fill="var(--red)"/><path d="M-10 -4h12M6 -4h4M-10 4h12M6 4h4M-10 12h20" stroke="#c7b5b8" stroke-width="3"/></g>
+<g id="docv"><rect x="-17" y="-22" width="34" height="44" rx="3" fill="var(--paper)" stroke="var(--violet)" stroke-width="2"/><rect x="-17" y="-22" width="34" height="9" rx="3" fill="var(--violet)"/><path d="M-10 -4h20M-10 4h16M-10 12h20" stroke="#c4bce6" stroke-width="3"/></g>
+</defs>
+<rect width="1200" height="600" fill="url(#wl)"/>
+<g fill="var(--win)" opacity=".55"><rect x="60" y="40" width="120" height="70" rx="6"/><rect x="1020" y="40" width="120" height="70" rx="6"/></g>
+<path d="M0 420 H1200 V600 H0Z" fill="var(--floor)"/>
+<g stroke="var(--floor2)" stroke-width="2"><path d="M0 470H1200M0 530H1200"/><path d="M150 420 L90 600M450 420 L430 600M750 420 L770 600M1050 420 L1110 600"/></g>
+<g>
+<g stroke="var(--green)" stroke-width="3" opacity=".55" fill="none"><path d="M520 80 L600 50 L690 85 L640 140 L560 135 Z M600 50 L640 140 M520 80 L640 140"/><path d="M560 135 L430 200 M640 140 L620 230 M690 85 L790 140 M520 80 L270 230" stroke-dasharray="6 8"/></g>
+<g fill="var(--green)" stroke="#fff" stroke-width="3"><circle cx="520" cy="80" r="13"/><circle cx="600" cy="50" r="16"/><circle cx="690" cy="85" r="13"/><circle cx="640" cy="140" r="14"/><circle cx="560" cy="135" r="11"/></g>
+</g>
+<rect x="70" y="392" width="1060" height="34" rx="17" fill="#3d4957"/>
+<rect x="78" y="398" width="1044" height="14" rx="7" fill="#556273"/>
+<g fill="#2a333e"><circle cx="100" cy="440" r="11"/><circle cx="300" cy="440" r="11"/><circle cx="500" cy="440" r="11"/><circle cx="700" cy="440" r="11"/><circle cx="900" cy="440" r="11"/><circle cx="1100" cy="440" r="11"/></g>
+<g fill="#7b8796"><circle cx="100" cy="440" r="4"/><circle cx="300" cy="440" r="4"/><circle cx="500" cy="440" r="4"/><circle cx="700" cy="440" r="4"/><circle cx="900" cy="440" r="4"/><circle cx="1100" cy="440" r="4"/></g>
+<g>
+<use href="#docr" x="150" y="374"/><use href="#docr" x="360" y="374"/><use href="#docv" x="400" y="374"/><use href="#docr" x="570" y="374"/><use href="#docv" x="610" y="374"/><use href="#docr" x="820" y="374"/>
+<animateTransform id="mv" attributeName="transform" type="translate" from="-210 0" to="0 0" dur="6s" repeatCount="indefinite" begin="indefinite"/>
+</g>
+<g transform="translate(70 300)">
+<path d="M-30 20 H70 L50 90 H-10Z" fill="var(--metal)"/><path d="M20 20 H70 L50 90 H20Z" fill="#0000001a"/>
+<use href="#docv" x="0" y="0" transform="rotate(-12)"/><use href="#docr" x="40" y="0" transform="rotate(10 40 0)"/><use href="#doc" x="20" y="-28"/>
+</g>
+<text class="lbl" x="90" y="262" text-anchor="middle" style="font-size:16px">contracts and invoices in</text>
+<g transform="translate(250 300)">
+<rect x="-60" y="-60" width="120" height="44" rx="10" fill="var(--teal)"/><rect x="-60" y="-60" width="120" height="14" rx="7" fill="#ffffff33"/>
+<rect x="-44" y="-50" width="40" height="22" rx="4" fill="var(--win)"/><circle cx="34" cy="-38" r="7" fill="#7fe3ff"/>
+<rect x="-70" y="-16" width="12" height="108" fill="var(--metal)"/><rect x="58" y="-16" width="12" height="108" fill="var(--metal)"/>
+<path d="M-50 -16 H50 L60 74 H-60Z" fill="url(#beam)"/>
+</g>
+<g transform="translate(430 250)">
+<rect x="-70" y="-50" width="140" height="130" rx="6" fill="#7a5233"/><rect x="-60" y="-40" width="120" height="110" fill="#5d3e27"/>
+<rect x="-56" y="-36" width="14" height="44" fill="var(--violet)"/><rect x="-40" y="-32" width="12" height="40" fill="#8f74e6"/><rect x="-26" y="-36" width="14" height="44" fill="var(--violet)"/><rect x="-10" y="-30" width="12" height="38" fill="#b7a6f2"/><rect x="4" y="-36" width="14" height="44" fill="var(--violet)"/><rect x="20" y="-33" width="12" height="41" fill="#8f74e6"/><rect x="34" y="-36" width="16" height="44" fill="#553ab0"/>
+<rect x="-60" y="10" width="120" height="6" fill="#7a5233"/>
+<rect x="-56" y="18" width="16" height="46" fill="#553ab0"/><rect x="-38" y="22" width="12" height="42" fill="var(--violet)"/><rect x="-24" y="18" width="14" height="46" fill="#b7a6f2"/><rect x="-8" y="24" width="12" height="40" fill="var(--violet)"/><rect x="6" y="18" width="16" height="46" fill="#8f74e6"/><rect x="24" y="22" width="12" height="42" fill="var(--violet)"/><rect x="38" y="18" width="12" height="46" fill="#553ab0"/>
+<g transform="translate(46 70)"><circle r="20" fill="#ffffff55" stroke="var(--night)" stroke-width="6"/><path d="M14 14 L32 32" stroke="var(--night)" stroke-width="8" stroke-linecap="round"/></g>
+</g>
+<g transform="translate(615 300)">
+<rect x="-50" y="76" width="100" height="16" rx="4" fill="var(--metal)"/>
+<rect x="-14" y="-30" width="28" height="108" rx="6" fill="var(--red)"/>
+<path d="M0 -24 L70 -70" stroke="var(--red)" stroke-width="22" stroke-linecap="round"/>
+<circle cx="0" cy="-24" r="16" fill="#b5352b"/><circle cx="70" cy="-70" r="12" fill="#b5352b"/>
+<path d="M70 -70 L92 -40 M70 -70 L100 -66" stroke="var(--night)" stroke-width="6" stroke-linecap="round"/>
+<use href="#docr" x="-62" y="-50" transform="rotate(-8 -62 -50)"/><use href="#docv" x="-38" y="-62" transform="rotate(6 -38 -62)"/>
+</g>
+<g transform="translate(800 220)">
+<rect x="-16" y="40" width="32" height="132" fill="var(--metal)"/>
+<rect x="-80" y="-40" width="160" height="84" rx="12" fill="var(--teal)"/>
+<path d="M-88 -40 L0 -80 L88 -40Z" fill="#0b6a6c"/>
+<rect x="-66" y="-28" width="132" height="44" rx="6" fill="var(--win)"/>
+<g fill="var(--night)"><rect x="-56" y="-20" width="34" height="22" rx="3"/><rect x="-14" y="-20" width="34" height="22" rx="3"/><rect x="28" y="-20" width="30" height="22" rx="3"/></g>
+<g stroke="#7fe3ff" stroke-width="2"><path d="M-52 -10h26M-10 -12h26M32 -14h22"/></g>
+<g transform="translate(96 130)"><circle cx="0" cy="-30" r="13" fill="var(--yellow)"/><path d="M-20 10 a20 22 0 0 1 40 0z" fill="var(--yellow)"/></g>
+<text class="lbl" x="96" y="168" text-anchor="middle" style="font-size:15px">human review</text>
+</g>
+<g transform="translate(985 300)">
+<rect x="-62" y="10" width="124" height="80" rx="8" fill="var(--wall2)" stroke="var(--metal)" stroke-width="3"/>
+<path d="M-40 60 a40 40 0 0 1 80 0" fill="none" stroke="var(--line)" stroke-width="12"/>
+<path d="M-40 60 a40 40 0 0 1 64 -32" fill="none" stroke="var(--yellow)" stroke-width="12"/>
+<path d="M0 60 L22 30" stroke="var(--night)" stroke-width="5" stroke-linecap="round"/><circle cx="0" cy="60" r="6" fill="var(--night)"/>
+<g transform="translate(-30 -30)"><path d="M-8 -26 h16 v20 l14 30 a6 6 0 0 1 -6 8 h-32 a6 6 0 0 1 -6 -8 l14 -30z" fill="#ffffffcc" stroke="var(--metal)" stroke-width="2"/><path d="M-14 10 h28 l6 12 a6 6 0 0 1 -6 8 h-28 a6 6 0 0 1 -6 -8z" fill="var(--yellow)"/></g>
+<g transform="translate(30 -24)"><rect x="-14" y="-24" width="28" height="46" rx="4" fill="var(--paper)" stroke="var(--metal)" stroke-width="2"/><path d="M-7 -12l4 4l8 -9M-7 2l4 4l8 -9" stroke="var(--green)" stroke-width="3" fill="none"/></g>
+</g>
+<g transform="translate(1110 300)">
+<rect x="-40" y="-90" width="16" height="180" fill="var(--metal)"/><rect x="24" y="-90" width="16" height="180" fill="var(--metal)"/>
+<rect x="-50" y="-104" width="100" height="22" rx="6" fill="var(--night)"/>
+<circle cx="-14" cy="-93" r="6" fill="#3ccf72"/><circle cx="14" cy="-93" r="6" fill="var(--red)"/>
+</g>
+<g transform="translate(1090 510)">
+<path d="M-50 -10 H50 L40 40 H-40Z" fill="var(--red)"/><path d="M0 -10 H50 L40 40 H0Z" fill="#0000001a"/>
+<g fill="var(--yellow)" stroke="#b07a00" stroke-width="2"><ellipse cx="-20" cy="-14" rx="16" ry="6"/><ellipse cx="6" cy="-18" rx="16" ry="6"/><ellipse cx="-6" cy="-24" rx="16" ry="6"/><ellipse cx="24" cy="-12" rx="16" ry="6"/></g>
+</g>
+<text class="lbl" x="1080" y="580" text-anchor="middle" style="font-size:16px">overbilling held</text>
+<g transform="translate(930 515)"><circle r="22" fill="#3ccf72"/><path d="M-10 0l7 7l13 -14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<text class="lbl" x="930" y="565" text-anchor="middle" style="font-size:16px">paid correctly</text>
+<g id="pins"></g>
+</svg>
+</div></div>
+<p class="hint">Swipe the picture sideways to see every station, then tap a number.</p>
+
+<ol class="flow">
+<li><b>Contracts become rules</b>Agents extract and interpret every clause, condition, definition and prose rate, and store them to be searched precisely.</li>
+<li><b>Every invoice line finds its terms</b>A multi-pass matcher, ending in a retrieval agent, pairs each charge with the contract rules that govern it.</li>
+<li><b>Overbilling is caught before payment</b>Compliance agents check each line against the contract rate, conditions and clauses while the money can still be held back.</li>
+<li><b>People review only the hard cases</b>A supervisor agent settles confident calls and escalates the uncertain ones, and reviewers approve what agents learn.</li>
+</ol>
+
+<div class="stations" id="stations"></div>
+
+<div class="ride" id="ride"><h3>Ride along: one invoice line, five stops</h3><p class="sub">Illustration with sample values, not client data.</p>
+<div class="rail"><div class="track"></div><ol class="stops" id="stops"></ol><div class="car" id="car">LINE 14</div></div>
+<div class="names" id="names"></div>
+<div class="stopcard" aria-live="polite"><div><h4 id="sn"></h4><p class="tool" id="stt"></p><p id="sd"></p></div><div class="ticker"><span>What the agent sees</span><code id="ss"></code></div></div>
+<div class="ctrl"><button class="btn" type="button" id="prev">Back</button><button class="btn go" type="button" id="next">Next stop</button></div></div>
+</div></section>
+
+<section class="band" id="skills"><div class="wrap">
+<span class="kick">What I work with</span>
+<h2>Skills</h2>
+<div class="skills" id="sk"></div>
+</div></section>
+
+<section class="band alt" id="projects"><div class="wrap">
+<span class="kick">More of what I've built</span>
+<h2>Projects</h2>
+<div class="projects">
+<article class="pj big"><span class="k">Featured · at Digitech Services Inc</span><h3>The Compliance Engine</h3><p>Agentic invoice and contract compliance platform: extraction, interpretation agents, hybrid retrieval, a supervisor agent and a governed knowledge graph, on Azure serverless with FastAPI and React.</p><p><a href="#engine">Walk through it above</a></p></article>
+<article class="pj"><span class="k">Personal project</span><h3><span class="tc">RAG chatbot with evaluation and admin controls</span></h3><p>A RAG pipeline with metadata filtering and SQL-backed retrieval that raised retrieval precision by <span class="tc">35%</span> through eval-driven iteration. Exact Match, ROUGE-L and BLEU hooks, failure logging and an admin audit history cut repeat failures by <span class="tc">25%</span>.</p><ul class="chips" style="--c:var(--yellow)"><li>Python</li><li>Flask</li><li>MySQL</li><li>OpenAI</li><li>RAG</li></ul></article>
+<article class="pj"><span class="k">UMass Dartmouth</span><h3>Master's Project</h3><p>Designed and evaluated software systems as the capstone of my M.S. in Computer and Information Science.</p></article>
+<article class="pj"><span class="k">EventWeb Solutions</span><h3>Web apps for 10+ clients</h3><p>Full-stack applications in Python, React and TypeScript, owned from requirements through deployment to production.</p></article>
+</div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+<span class="kick">Where I've worked</span>
+<h2>Experience</h2>
+<div class="tl" id="jobs"></div>
+</div></section>
+
+<section class="band alt" id="education"><div class="wrap">
+<span class="kick">Where I learned, and where I teach</span>
+<h2>Education and teaching</h2>
+<div class="edu">
+<div><h3>University of Massachusetts Dartmouth</h3><p>M.S., Computer and Information Science · GPA 3.95/4.0 · Dec 2025</p><p class="where">Advanced Machine Learning, Advanced Data Mining, and a Master's Project in software systems design and evaluation</p></div>
+<div><h3>Sri Indu College of Engineering and Technology</h3><p>B.Tech., Computer and Information Science Engineering · May 2022</p></div>
+<div><h3>Graduate Teaching Assistant</h3><p>Process and Project Management, UMass Dartmouth · Sep 2025 to present</p><p class="where">Mentor <span class="tc">30+</span> graduate students on the software lifecycle, testing discipline and risk-driven delivery.</p></div>
+<div><h3>Client workshops</h3><p>Led 10+ workshops turning business and compliance requirements into engineering milestones, cutting rework by <span class="tc">25%</span>.</p></div>
+</div>
+</div></section>
+
+<section class="band exit" id="contact"><div class="wrap">
+<span class="kick">Let's talk</span>
+<h2>Building AI that has to be right about money?</h2>
+<p class="close">I'd like to hear about it. I'm open to remote AI engineering roles, especially agentic systems for documents, contracts and finance.</p>
+<div class="links">
+<div><span>Email</span><a href="mailto:manoharrangapuram2207@gmail.com">manoharrangapuram2207@gmail.com</a></div>
+<div><span>LinkedIn</span><a href="https://www.linkedin.com/in/manohar-rangapuram/">linkedin.com/in/manohar-rangapuram</a></div>
+<div><span>Based in</span>New Bedford, MA</div>
+</div>
+</div></section>
+<footer class="band"><div class="wrap">Manohar Rangapuram · AI Engineer · The Compliance Engine pictures illustrate real work; sample values are not client data.</div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const inner=[['Agentic','AI','var(--teal)','#st-supervisor'],['Retrieval','and RAG','var(--violet)','#st-library'],['Knowledge','graphs','var(--green)','#st-knowledge'],['Contract and','invoice domain','var(--red)','#st-matching']];
+const outer=[['Evaluation','','var(--yellow)','#st-lab'],['Backend','','var(--blue)','#skills'],['Frontend','','var(--pink)','#skills'],['Cloud and','DevOps','var(--slate)','#skills']];
+const C=260,CY=270;
+const pt=(r,a)=>[C+r*Math.cos(a),CY+r*Math.sin(a)];
+const arc=(r0,r1,a0,a1)=>{const g=.018,b0=a0+g,b1=a1-g,[x0,y0]=pt(r1,b0),[x1,y1]=pt(r1,b1),[x2,y2]=pt(r0,b1),[x3,y3]=pt(r0,b0);return `M${x0} ${y0}A${r1} ${r1} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r0} ${r0} 0 0 0 ${x3} ${y3}Z`};
+const q=Math.PI/2,start=-Math.PI;
+const seg=(list,r0,r1,rt,fs,op)=>list.map(([l1,l2,c,h],i)=>{const a0=start+i*q,a1=a0+q,m=(a0+a1)/2,[tx,ty]=pt(rt,m),f=c.includes('yellow')?'#1b2633':'#fff';
+return `<a href="${h}" aria-label="${l1} ${l2}"><path d="${arc(r0,r1,a0,a1)}" fill="${c}" opacity="${op}"/><text x="${tx}" y="${ty+(l2?-3:6)}" text-anchor="middle" font-size="${fs}" fill="${f}">${l1}</text>${l2?`<text x="${tx}" y="${ty+16}" text-anchor="middle" font-size="${fs}" fill="${f}">${l2}</text>`:''}</a>`}).join('');
+let w=seg(inner,84,176,130,17,1)+seg(outer,184,246,215,16,.9);
+w+=`<circle cx="${C}" cy="${CY}" r="76" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><text x="${C}" y="${CY-6}" text-anchor="middle" font-size="22" fill="var(--ink)">Manohar</text><text x="${C}" y="${CY+18}" text-anchor="middle" font-size="15" fill="var(--soft)">AI Engineer</text>`;
+w+=`<text class="wcap" x="${C}" y="538" text-anchor="middle">Inner ring: what I lead · outer ring: the full stack around it</text>`;
+document.getElementById('wheel').insertAdjacentHTML('beforeend',w);
+
+const ST=[
+{id:'extract',n:'Extraction scanner',c:'var(--teal)',x:250,y:200,b:'Reads every page so nothing is retyped by hand.',p:'Contracts and invoices are extracted with Azure AI Content Understanding and interpreted by LLM agents into structured data.',g:['Azure AI Content Understanding','LLM agents','Structured outputs']},
+{id:'library',n:'Contract library',c:'var(--violet)',x:430,y:160,b:'Pricing hides in clauses, conditions, definitions and rates written in prose.',p:'Contract-side RAG embeds extracted clauses, conditions, definitions and prose rates with rich metadata. SQL hard filters narrow the field before vector search ranks it, so each invoice line retrieves only the rules that apply, across all documents and organizations.',g:['RAG','Embeddings','Vector search','SQL filters','Agentic chunking']},
+{id:'matching',n:'Matching line',c:'var(--red)',x:615,y:205,b:'Every charge has to meet the contract term that governs it.',p:'A multi-pass invoice-to-contract matching pipeline. Its final pass is a retrieval agent that rewrites queries, expands codes through the knowledge graph, retries at most twice, and hands compliance agents a graded top-5 candidate list, or routes the line to human review.',g:['Multi-agent','Tool calling','Query rewriting','Bounded retries']},
+{id:'supervisor',n:'Supervisor booth',c:'var(--teal)',x:800,y:100,b:'Rate decisions carry real money, so uncertainty goes to a person.',p:'A ReAct supervisor agent resolves conflicts between the document extractor and the interpretation agent, settles confident cases on its own and escalates uncertain rate decisions to a human reviewer.',g:['ReAct','Supervisor and handoff','Human-in-the-loop']},
+{id:'knowledge',n:'Knowledge graph',c:'var(--green)',x:460,y:50,kg:1,b:'Domain knowledge has to be governed, not guessed.',p:'A knowledge and ontology graph that every agent can traverse as a tool, grown by a Knowledge Builder agent whose proposals reviewers approve in a governance UI. Agent trace logging keeps every decision auditable.',g:['Knowledge graphs','Ontologies','Governance UI','Trace logging']},
+{id:'lab',n:'Test lab',c:'var(--yellow)',x:985,y:200,b:'Finance teams need accuracy they can measure.',p:'Golden datasets, precision and recall, field-level scoring, agent trace logging, inference monitoring and failure analysis keep the agents honest.',g:['Golden datasets','Precision and recall','Field-level scoring','Failure analysis']},
+{id:'gate',n:'Payment gate',c:'var(--red)',x:1110,y:165,b:'The point of it all: wrong charges stop here, before money leaves.',p:'Validation against <span class="tc">1M+</span> contract-rate records catches pricing discrepancies before payment, preventing <span class="tc">up to $10M</span> a year in vendor payment leakage. The platform runs on Azure serverless, event-driven workers with FastAPI services and a React and TypeScript front end.',g:['Azure Functions and queues','FastAPI','React','TypeScript']}
+];
+document.getElementById('stations').innerHTML=ST.map((s,i)=>`<article class="st" id="st-${s.id}" style="--c:${s.c}"><div class="n"><i style="${s.c.includes('yellow')?'color:#1b2633':''}">${i+1}</i><h3>${s.n}</h3></div><p class="biz"><b>The business problem:</b> ${s.b}</p><p>${s.p}</p><ul class="chips">${s.g.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+const pins=document.getElementById('pins');
+ST.forEach((s,i)=>{const a=document.createElementNS(NS,'a');a.setAttribute('href','#st-'+s.id);a.setAttribute('aria-label',`${i+1}. ${s.n}`);
+const f=s.c.includes('yellow')?'#1b2633':'#fff';
+const lx=s.kg?s.x-28:s.x,ly=s.kg?s.y+7:s.y-32,anc=s.kg?'end':'middle';
+a.innerHTML=`<circle cx="${s.x}" cy="${s.y}" r="21" fill="${s.c}" stroke="#fff" stroke-width="4"/><text x="${s.x}" y="${s.y+7}" text-anchor="middle" font-size="20" fill="${f}">${i+1}</text><text class="lbl" x="${lx}" y="${ly}" text-anchor="${anc}">${s.n}</text>`;
+pins.appendChild(a)});
+if(!reduce){try{document.getElementById('mv').beginElement()}catch(e){}}
+
+const S=[
+{n:'Extract',t:'Azure AI Content Understanding',d:'The invoice is read and every line becomes structured data.',s:'line 14 · "Freight surcharge" · qty 1 · $1,240.00'},
+{n:'Interpret',t:'LLM agent with structured outputs',d:'An agent works out what kind of charge this is and how the contract would price it.',s:'{ charge: "freight_surcharge", basis: "per_shipment" }'},
+{n:'Retrieve',t:'Retrieval agent: SQL filters plus vector search',d:'Only clauses for this vendor, contract and organization are searched. The agent rewrites queries and expands codes through the knowledge graph, retrying at most twice.',s:'filter: vendor, contract, org → top-5 graded clauses'},
+{n:'Supervise',t:'ReAct supervisor agent',d:'If the extractor and the interpretation agent disagree, the supervisor settles it or escalates it.',s:'extractor and interpreter agree · confidence high'},
+{n:'Decide',t:'Compliance agents and human review',d:'The line is checked against the contract rate, conditions and clauses. A mismatch is held before payment, and an uncertain line goes to a person.',s:'billed above contract rate → hold before payment'}
+];
+document.getElementById('stops').innerHTML=S.map((s,i)=>`<li><button type="button" id="stop${i}" aria-label="Stop ${i+1}: ${s.n}">${i+1}</button></li>`).join('');
+document.getElementById('names').innerHTML=S.map((s,i)=>`<span id="nm${i}">${s.n}</span>`).join('');
+let cur=0,timer=null;
+const stopAuto=()=>{if(timer){clearInterval(timer);timer=null}};
+const show=i=>{cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];
+document.getElementById('car').style.left=(cur/(S.length-1)*100)+'%';
+document.getElementById('sn').textContent=`${cur+1}. ${s.n}`;
+document.getElementById('stt').textContent=s.t;
+document.getElementById('sd').textContent=s.d;
+document.getElementById('ss').textContent=s.s;
+S.forEach((_,j)=>{const b=document.getElementById('stop'+j);if(j===cur)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');document.getElementById('nm'+j).className=j===cur?'on':''});
+document.getElementById('prev').disabled=cur===0;
+document.getElementById('next').textContent=cur===S.length-1?'Ride again':'Next stop'};
+S.forEach((_,j)=>document.getElementById('stop'+j).addEventListener('click',()=>{stopAuto();show(j)}));
+document.getElementById('prev').addEventListener('click',()=>{stopAuto();show(cur-1)});
+document.getElementById('next').addEventListener('click',()=>{stopAuto();show(cur===S.length-1?0:cur+1)});
+document.getElementById('ride').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stopAuto();show(cur+1)}if(e.key==='ArrowLeft'){stopAuto();show(cur-1)}});
+show(0);
+if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();timer=setInterval(()=>{if(cur>=S.length-1){stopAuto();return}show(cur+1)},2600)}},{threshold:.6});io.observe(document.getElementById('ride'))}
+
+const sk=[
+['Agentic AI and LLMs','var(--teal)','Multi-agent systems, ReAct agents, supervisor and handoff patterns, tool calling, structured outputs, prompt and context engineering, human-in-the-loop design, LangChain, OpenAI and Azure OpenAI, HuggingFace'],
+['Retrieval and knowledge','var(--violet)','RAG with vector plus metadata and SQL hybrid retrieval, pgvector, embeddings, agentic chunking, knowledge and ontology graphs'],
+['Evaluation and observability','var(--yellow)','Golden datasets, precision and recall, field-level scoring, Exact Match, ROUGE-L, BLEU, agent trace logging, inference monitoring, failure analysis'],
+['Backend','var(--blue)','Python (FastAPI, Flask, Django), Node.js, REST APIs, event-driven architecture, Azure Function Apps, async workers, OAuth/OIDC, Spring Boot'],
+['Data','var(--green)','PostgreSQL, SQL, Redis, Kafka, SQS, Azure Blob Storage, pandas, numpy, ETL pipelines'],
+['Machine learning','var(--red)','PyTorch, TensorFlow, scikit-learn, model evaluation, NLP'],
+['Frontend','var(--pink)','React, TypeScript, SSE streaming, review and governance interfaces'],
+['Cloud and DevOps','var(--slate)','Azure (Functions, OpenAI, AI Content Understanding, Blob Storage, DevOps), AWS, Docker, Kubernetes, CI/CD, Git, with Claude Code and GitHub Copilot every day']
+];
+document.getElementById('sk').innerHTML=sk.map(([h,c,p])=>`<div class="sk" style="--c:${c}"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+const jobs=[
+{r:'Senior AI Engineer',c:'Digitech Services Inc · client: Borouge International Americas (formerly NOVA Chemicals)',w:'Dec 2025 to present',l:'Remote',now:1,b:['Architect and lead developer of the Compliance Engine, the agentic invoice and contract compliance platform shown above: extraction, LLM agents, retrieval, supervisor and knowledge graph, through to the reviewer interface.']},
+{r:'Software Engineer, Backend and AI',c:'HCLTech · client: Dell EMC',w:'Oct 2022 to Jun 2024',l:'Bengaluru, India',b:['Built and maintained enterprise backend services and REST APIs in Spring Boot, with OAuth/OIDC authentication and strict input validation, across 8+ production feature releases.','Led incident triage with logs, stack traces and observability tooling, the debugging discipline I now bring to AI pipeline reliability.']},
+{r:'Full Stack Developer and Founder',c:'EventWeb Solutions',w:'Dec 2021 to Aug 2023',l:'Hyderabad, India (remote)',b:['Built and delivered full-stack web applications for 10+ clients with Python, React and TypeScript, owning backend, frontend and deployment from requirements to production.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job${j.now?' now':''}"><div><div class="when">${j.w}</div><div class="where">${j.l}</div></div><div><h3>${j.r}</h3><div class="where">${j.c}</div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+}
+</script>
+</body>
+</html>
